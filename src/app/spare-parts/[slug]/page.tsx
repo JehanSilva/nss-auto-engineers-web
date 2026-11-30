@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${part.name}${fits} | Spare Parts Ja-Ela`;
   const description = `Buy ${part.name} (Part # ${part.part_number})${fits} at NSS Auto Engineers, Ja-Ela. ${
     part.stock_quantity > 0 ? "In stock now." : "Contact us to check availability."
-  } Genuine and OEM spare parts. Call or WhatsApp ${contact.phoneDisplay}.`;
+  } Genuine and OEM spare parts. Call ${contact.phoneDisplay} or WhatsApp ${contact.whatsappDisplay}.`;
   const url = `/spare-parts/${partSlug(part)}`;
 
   return {
