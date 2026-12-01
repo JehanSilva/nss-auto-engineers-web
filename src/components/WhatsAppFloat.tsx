@@ -1,9 +1,10 @@
 import Image from "next/image";
+import { contact } from "@/data/contact";
 
 export default function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/94716188187"
+      href={contact.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-5 right-5 z-40 w-14 h-14 bg-[#25d366] rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform duration-300"

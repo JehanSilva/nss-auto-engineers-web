@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SparePart, partSlug } from '@/services/spareParts';
 import { contact } from '@/data/contact';
+import AddToCartButton from './cart/AddToCartButton';
 
 export default function SparePartCard({ part }: { part: SparePart }) {
   const [isLoading, setIsLoading] = useState(true);
@@ -66,6 +67,9 @@ export default function SparePartCard({ part }: { part: SparePart }) {
         >
           View Details
         </Link>
+        <div className="mb-2">
+          <AddToCartButton part={part} compact />
+        </div>
         <a
           href={askUrl}
           target="_blank"

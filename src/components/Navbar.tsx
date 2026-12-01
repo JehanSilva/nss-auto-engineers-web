@@ -3,7 +3,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Phone } from "lucide-react";
+import { Phone, ShoppingCart } from "lucide-react";
+import { useCart } from "@/components/cart/CartContext";
 import { contact } from "@/data/contact";
 
 const navLinks = [
@@ -17,6 +18,7 @@ const navLinks = [
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { count: cartCount } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [sectionInView, setSectionInView] = useState<string | null>(null);
   const pathname = usePathname();
@@ -114,6 +116,18 @@ export default function Navbar() {
               );
             })}
           </nav>
+          <Link
+            href="/cart"
+            className="relative p-2 text-gray-800 hover:text-accent transition-colors"
+            aria-label={`Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}
+          >
+            <ShoppingCart size={24} />
+            {cartCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-accent text-white text-[11px] font-bold flex items-center justify-center">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
+          </Link>
           <a
             href={contact.phoneTel}
             className="inline-flex items-center gap-2 whitespace-nowrap bg-accent text-white px-5 py-2 rounded-full text-sm font-semibold shadow-sm hover:bg-accent-dark transition-colors"
@@ -123,9 +137,22 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile cart + hamburger */}
+        <div className="lg:hidden flex items-center gap-2">
+        <Link
+            href="/cart"
+            className="relative z-50 p-2 text-gray-800 hover:text-accent transition-colors"
+            aria-label={`Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}
+          >
+            <ShoppingCart size={24} />
+            {cartCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-accent text-white text-[11px] font-bold flex items-center justify-center">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
+          </Link>
         <button
-          className="lg:hidden flex flex-col gap-1.5 z-50 p-2 -mr-2"
+          className="flex flex-col gap-1.5 z-50 p-2 -mr-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
@@ -134,6 +161,7 @@ export default function Navbar() {
           <span className={`block w-6 h-0.5 bg-gray-800 transition-opacity ${isMobileMenuOpen ? "opacity-0" : ""}`} />
           <span className={`block w-6 h-0.5 bg-gray-800 transition-transform ${isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
         </button>
+        </div>
 
         {/* Mobile Menu Backdrop */}
         <div

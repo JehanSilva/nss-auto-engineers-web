@@ -76,7 +76,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 
   // Each category gets its own indexable page, e.g. "Brake Pads in Ja-Ela"
   const title = `${categoryTitle(category)} in Ja-Ela | NSS Auto Engineers`;
-  const description = `Shop ${categoryTitle(category).toLowerCase()} at NSS Auto Engineers spare parts shop in Ja-Ela. Genuine and OEM parts in stock. Call or WhatsApp +94 71 618 8187 to check availability.`;
+  const description = `Shop ${categoryTitle(category).toLowerCase()} at NSS Auto Engineers spare parts shop in Ja-Ela. Genuine and OEM parts in stock. Call +94 71 618 8187 or WhatsApp +94 71 572 2909 to check availability.`;
   const url = `/spare-parts?category=${category.slug}`;
   return {
     ...baseMetadata,

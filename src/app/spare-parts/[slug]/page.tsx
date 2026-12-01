@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { ChevronRight, Phone, Car, MapPin } from "lucide-react";
+import { ChevronRight, Phone, Car, MapPin, PackageSearch, Truck } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import SparePartCard from "@/components/SparePartCard";
 import SparePartsSearch from "@/components/SparePartsSearch";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 import { contact } from "@/data/contact";
 import {
   fetchSpareParts,
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${part.name}${fits} | Spare Parts Ja-Ela`;
   const description = `Buy ${part.name} (Part # ${part.part_number})${fits} at NSS Auto Engineers, Ja-Ela. ${
     part.stock_quantity > 0 ? "In stock now." : "Contact us to check availability."
-  } Genuine and OEM spare parts. Call or WhatsApp ${contact.phoneDisplay}.`;
+  } Genuine and OEM spare parts. Call ${contact.phoneDisplay} or WhatsApp ${contact.whatsappDisplay}.`;
   const url = `/spare-parts/${partSlug(part)}`;
 
   return {
@@ -155,7 +156,20 @@ export default async function SparePartPage({ params }: Props) {
                 )}
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 mb-6">
+              {outOfStock && (
+                <div className="flex gap-3 text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
+                  <PackageSearch size={20} className="shrink-0 text-amber-700 mt-0.5" />
+                  <div>
+                    <p className="font-semibold">Not in stock right now, but we can get it for you</p>
+                    <p className="mt-0.5 text-amber-800">
+                      Add it to your cart or ask us on WhatsApp, and we&apos;ll order it in for you.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-4">
+                <AddToCartButton part={part} />
                 <a
                   href={askUrl}
                   target="_blank"
@@ -174,6 +188,10 @@ export default async function SparePartPage({ params }: Props) {
                 </a>
               </div>
 
+              <p className="flex gap-2 text-sm text-gray-600 mb-2">
+                <Truck size={18} className="text-accent shrink-0" />
+                Delivery in {contact.deliveryTime} · Rs. {contact.deliveryFee} delivery charge
+              </p>
               <p className="flex gap-2 text-sm text-gray-600">
                 <MapPin size={18} className="text-accent shrink-0" />
                 Available at our parts shop: {contact.address}. {contact.hours}.
