@@ -28,11 +28,11 @@ export default function SparePartsLoading() {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
-            {Array.from({ length: 6 }, (_, i) => (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            {Array.from({ length: 8 }, (_, i) => (
               <div key={i} className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-                <div className="h-36 sm:h-56 bg-gray-100" />
-                <div className="p-3 sm:p-6 space-y-3">
+                <div className="aspect-[4/3] bg-gray-100" />
+                <div className="p-3 sm:p-4 space-y-3">
                   <div className="h-4 bg-gray-200 rounded w-4/5" />
                   <div className="h-3 bg-gray-100 rounded w-1/2" />
                   <div className="h-9 bg-gray-100 rounded-full" />

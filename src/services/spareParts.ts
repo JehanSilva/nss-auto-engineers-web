@@ -46,8 +46,11 @@ export async function fetchSpareParts(): Promise<SparePart[]> {
         ? raw.stock_qty
         : part.stock_quantity;
         
+      // List each field: these objects reach visitors' browsers, so extra backend
+      // fields (such as prices) must not be passed along
       return {
-        ...part,
+        id: part.id,
+        compatible_vehicles: part.compatible_vehicles,
         name: part.name || 'Unnamed Part',
         part_number: part.part_number || 'N/A',
         stock_quantity: Number(stock) || 0,
@@ -111,4 +114,32 @@ export function isInCategory(part: SparePart, category: CatalogCategory): boolea
 
 export function partsInCategory(parts: SparePart[], category: CatalogCategory): SparePart[] {
   return parts.filter((part) => isInCategory(part, category));
+}
+
+const withoutDashes = (text: string) => text.toLowerCase().replace(/-/g, '');
+
+/** The word itself plus its likely singular forms, e.g. "filters" -> ["filters", "filter"] */
+function wordForms(word: string): string[] {
+  const forms = [word];
+  // Skip part numbers, and words like "brass", "prius" and "yaris" that aren't plurals
+  if (/^[a-z]{3,}s$/.test(word) && !/[sui]s$/.test(word)) {
+    forms.push(word.slice(0, -1));
+    if (/(sh|ch|x|ss)es$/.test(word)) forms.push(word.slice(0, -2));
+    if (word.endsWith('ies')) forms.push(`${word.slice(0, -3)}y`);
+  }
+  return forms;
+}
+
+/** Every searched word must appear in the part's name, number or vehicles; plurals and dashes don't matter */
+export function matchesSearch(part: SparePart, query: string): boolean {
+  const fields = [
+    part.name,
+    part.part_number,
+    ...(part.compatible_vehicles ?? []).map((v) => `${v.make} ${v.model} ${v.year}`),
+  ].map(withoutDashes);
+
+  return withoutDashes(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => wordForms(word).some((form) => fields.some((field) => field.includes(form))));
 }

@@ -4,7 +4,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import SparePartsSearch from "@/components/SparePartsSearch";
 import SparePartsList from "@/components/SparePartsList";
 import CategoryBrowser, { CategoryChips, type CategoryWithCount } from "@/components/CategoryBrowser";
-import { fetchSpareParts, partsInCategory, type SparePart } from "@/services/spareParts";
+import { fetchSpareParts, matchesSearch, partsInCategory, type SparePart } from "@/services/spareParts";
 import {
   brandCategories,
   findCatalogCategory,
@@ -112,20 +112,7 @@ export default async function SparePartsPage({ searchParams }: { searchParams: S
   // Enhanced Frontend Filtering Logic
   const parts = allParts.filter(part => {
     // If we have the new single query parameter
-    if (q) {
-      const keywords = q.toLowerCase().split(/\s+/).filter(k => k.length > 0);
-      
-      // Every keyword must match at least one field
-      return keywords.every(keyword => {
-        const matchesName = part.name.toLowerCase().includes(keyword);
-        const matchesPartNum = part.part_number.toLowerCase().includes(keyword);
-        const matchesVehicle = part.compatible_vehicles?.some(v => 
-          `${v.make} ${v.model} ${v.year}`.toLowerCase().includes(keyword)
-        );
-        
-        return matchesName || matchesPartNum || matchesVehicle;
-      });
-    }
+    if (q) return matchesSearch(part, q);
 
     // Fallback for legacy specific parameters if they are still in URL
     if (brand && brand !== 'all') {

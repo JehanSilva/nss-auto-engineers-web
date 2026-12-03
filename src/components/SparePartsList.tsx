@@ -23,7 +23,7 @@ export default function SparePartsList({ parts, total, nextHref }: SparePartsLis
 
   return (
     <div>
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 mb-12">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 mb-12">
         {parts.map((part) => (
           <SparePartCard key={part.id} part={part} />
         ))}
