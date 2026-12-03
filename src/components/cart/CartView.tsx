@@ -18,6 +18,7 @@ import {
   User,
 } from 'lucide-react';
 import { contact } from '@/data/contact';
+import { trackEvent } from '@/lib/analytics';
 import { useCart, type CartItem } from './CartContext';
 
 const DISTRICTS = [
@@ -215,6 +216,7 @@ export default function CartView() {
     }
     const url = `${contact.whatsappUrl}?text=${encodeURIComponent(buildMessage(items, details))}`;
     window.open(url, '_blank', 'noopener,noreferrer');
+    trackEvent('whatsapp_order', { item_count: count, page_path: window.location.pathname });
     clear();
     setDetails(EMPTY);
     setErrors({});

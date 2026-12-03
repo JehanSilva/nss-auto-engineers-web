@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { fetchSpareParts, partSlug, partsInCategory } from '@/services/spareParts'
+import { services } from '@/data/services'
 import { allCatalogCategories } from '@/data/partCatalogCategories'
 
 const BASE_URL = 'https://www.nssauto.lk'
@@ -23,6 +24,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.9,
     },
+    {
+      url: `${BASE_URL}/services`,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    ...services.map((service) => ({
+      url: `${BASE_URL}/services/${service.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     ...allCatalogCategories
       .filter((category) => partsInCategory(parts, category).length > 0)
       .map((category) => ({

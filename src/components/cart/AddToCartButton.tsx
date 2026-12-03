@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Check, ShoppingCart } from 'lucide-react';
 import type { SparePart } from '@/services/spareParts';
+import { trackEvent } from '@/lib/analytics';
 import { useCart } from './CartContext';
 
 export default function AddToCartButton({ part, compact = false }: { part: SparePart; compact?: boolean }) {
@@ -26,6 +27,10 @@ export default function AddToCartButton({ part, compact = false }: { part: Spare
         type="button"
         onClick={() => {
           add(part);
+          trackEvent('add_to_cart', {
+            items: [{ item_id: part.part_number, item_name: part.name, quantity: 1 }],
+            page_path: window.location.pathname,
+          });
           setAdded(true);
         }}
         className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors ${base} ${

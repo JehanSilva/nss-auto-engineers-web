@@ -22,7 +22,7 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-gray-900 mb-6 border-b-2 border-red-100 inline-block pb-1">Quick Links</h3>
             <ul className="space-y-3">
               <li><Link href="/" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Home</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Services</Link></li>
+              <li><Link href="/services" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Services</Link></li>
               <li><Link href="/spare-parts" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Spare Parts</Link></li>
               <li><Link href="/#gallery" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Gallery</Link></li>
               <li><Link href="/#map" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Find Us</Link></li>
@@ -34,11 +34,11 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-bold text-gray-900 mb-6 border-b-2 border-red-100 inline-block pb-1">Our Services</h3>
             <ul className="space-y-3">
-              <li><Link href="/#services" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Engine Repair</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Hybrid Battery Service</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Computer Scanning</Link></li>
+              <li><Link href="/services/engine-repair" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Engine Repair</Link></li>
+              <li><Link href="/services/hybrid-repair" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Hybrid Battery Service</Link></li>
+              <li><Link href="/services/vehicle-scanning" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Computer Scanning</Link></li>
               <li><Link href="/spare-parts" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Spare Parts</Link></li>
-              <li><Link href="/#services" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Suspension Repair</Link></li>
+              <li><Link href="/services/suspension-repair" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Suspension Repair</Link></li>
             </ul>
           </div>
 

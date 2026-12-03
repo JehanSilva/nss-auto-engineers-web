@@ -23,7 +23,7 @@ export default function Navbar() {
   const [sectionInView, setSectionInView] = useState<string | null>(null);
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const activeId = isHome ? sectionInView : pathname.startsWith("/spare-parts") ? "catalog" : null;
+  const activeId = isHome ? sectionInView : pathname.startsWith("/spare-parts") ? "catalog" : pathname.startsWith("/services") ? "services" : null;
 
   useEffect(() => {
     const handleScroll = () => {

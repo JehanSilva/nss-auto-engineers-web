@@ -1,16 +1,20 @@
-import Image from "next/image";
+import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ServiceCard from "@/components/ServiceCard";
+import { services } from "@/data/services";
 
-const services = [
-  { title: "Engine Services", img: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638241/engine-repair_sktvj2.png", desc: "Expert engine tune ups, complete overhauling, and automobile car repair diagnostics." },
-  { title: "Hybrid & General", img: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638258/hybrid_i2nmsc.png", desc: "Specialized auto repair in Ja-Ela for Hybrid, Gasoline, and Diesel vehicles." },
-  { title: "Scanning", img: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638255/scanning_lfuoln.png", desc: "Advanced computer diagnostics and ECU programming." },
-  { title: "Suspension", img: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638242/suspension_j7cdmq.png", desc: "Shock absorbers, control arms, and full suspension restoration." },
-  { title: "Radiator", img: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638243/radiator_betlye.png", desc: "Radiator repair, flushing, and cooling system maintenance." },
-  { title: "Welding", img: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638248/welding_jbdntj.png", desc: "Professional arc and gas welding for chassis and exhaust." },
-  { title: "Hydraulic", img: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638243/pressing_o2za9w.png", desc: "Bushing replacement and heavy-duty pressing works." },
-  { title: "Spare Parts", img: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638279/parts-sales_ybhbhh.png", desc: "Retail sales of genuine and OEM spare parts." },
+const cards = [
+  // The homepage grid shows the services that have a photo
+  ...services
+    .filter((s) => s.image)
+    .map((s) => ({ href: `/services/${s.slug}`, title: s.name, desc: s.summary, image: s.image })),
+  {
+    href: "/spare-parts",
+    title: "Spare Parts",
+    desc: "Retail sales of genuine and OEM spare parts.",
+    image: "https://res.cloudinary.com/dklcexfun/image/upload/v1770638279/parts-sales_ybhbhh.png",
+  },
 ];
 
 export default function Services() {
@@ -24,25 +28,20 @@ export default function Services() {
         />
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {services.map((service, idx) => (
-            <Reveal key={service.title} delay={(idx % 4) * 80} className="h-full">
-              <div className="group h-full bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                <div className="h-32 md:h-40 w-full relative overflow-hidden bg-gray-100">
-                  <Image
-                    src={service.img}
-                    alt={service.title}
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="text-base md:text-lg font-bold mb-1.5 text-gray-900 group-hover:text-accent transition-colors">{service.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{service.desc}</p>
-                </div>
-              </div>
+          {cards.map((card, idx) => (
+            <Reveal key={card.href} delay={(idx % 4) * 80} className="h-full">
+              <ServiceCard {...card} />
             </Reveal>
           ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            href="/services"
+            className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-accent text-accent font-semibold rounded-full hover:bg-accent hover:text-white transition-colors"
+          >
+            See all services
+          </Link>
         </div>
       </div>
     </section>
