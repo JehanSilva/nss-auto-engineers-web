@@ -17,7 +17,7 @@ export default function AddToCartButton({ part, compact = false }: { part: Spare
   }, [added]);
 
   const base = compact
-    ? 'w-full py-2.5 text-xs sm:text-sm'
+    ? 'w-full py-2 text-xs sm:text-sm'
     : 'px-6 py-3';
 
   return (

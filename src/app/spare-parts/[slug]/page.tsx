@@ -8,6 +8,7 @@ import { ChevronRight, Phone, Car, MapPin, PackageSearch, Truck } from "lucide-r
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import NoPartImage from "@/components/NoPartImage";
 import SparePartCard from "@/components/SparePartCard";
 import SparePartsSearch from "@/components/SparePartsSearch";
 import AddToCartButton from "@/components/cart/AddToCartButton";
@@ -108,7 +109,7 @@ export default async function SparePartPage({ params }: Props) {
           </nav>
 
           <div className="grid md:grid-cols-2 gap-8 md:gap-12">
-            <div className="animate-fade-up relative h-72 md:h-[420px] bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
+            <div className="animate-fade-up relative h-72 md:h-[420px] bg-white rounded-xl border border-gray-100 overflow-hidden">
               {part.image ? (
                 <Image
                   src={part.image}
@@ -119,7 +120,7 @@ export default async function SparePartPage({ params }: Props) {
                   className={`object-contain p-8 ${outOfStock ? "grayscale" : ""}`}
                 />
               ) : (
-                <div className="flex items-center justify-center h-full text-gray-400">No Image Available</div>
+                <NoPartImage />
               )}
             </div>
 
