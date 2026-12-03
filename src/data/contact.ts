@@ -9,7 +9,6 @@ export const contact = {
   hours: "Mon - Sat: 8:30am — 6:00pm",
   closedDays: "Sunday: Closed",
   foundedYear: 1995,
-  deliveryFee: 400,
   deliveryTime: "2 - 3 business days",
 };
 

@@ -1,29 +1,11 @@
-"use client";
-import { useEffect, useRef } from "react";
+import Script from "next/script";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-const widgetId = process.env.NEXT_PUBLIC_TRUSTINDEX_WIDGET_ID;
+// RepU reviews widget. The loader watches the DOM for [data-repu-inline]
+// elements, so it also renders after client-side navigation back to this page.
+const REPU_WIDGET_KEY = "1fd62b3564de96d6";
 
 export default function GoogleReviews() {
-  const widgetRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = widgetRef.current;
-    if (!widgetId || !container) return;
-
-    // Trustindex renders the widget right where its loader script sits,
-    // so the script has to be injected inside the container.
-    const script = document.createElement("script");
-    script.src = `https://cdn.trustindex.io/loader.js?${widgetId}`;
-    script.defer = true;
-    script.async = true;
-    container.appendChild(script);
-
-    return () => {
-      container.innerHTML = "";
-    };
-  }, []);
-
   return (
     <section id="reviews" className="py-16 bg-gray-50">
       <div className="max-w-[1100px] mx-auto px-4">
@@ -34,7 +16,8 @@ export default function GoogleReviews() {
           align="center"
         />
 
-        <div ref={widgetRef} className="min-h-[200px]" />
+        <div data-repu-inline={REPU_WIDGET_KEY} className="min-h-[200px]" />
+        <Script src="https://business.repu.ai/widget/reviews.js" strategy="afterInteractive" />
 
         <div className="mt-8 text-center">
           <a

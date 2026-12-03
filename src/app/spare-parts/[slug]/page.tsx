@@ -190,7 +190,7 @@ export default async function SparePartPage({ params }: Props) {
 
               <p className="flex gap-2 text-sm text-gray-600 mb-2">
                 <Truck size={18} className="text-accent shrink-0" />
-                Delivery in {contact.deliveryTime} · Rs. {contact.deliveryFee} delivery charge
+                Delivery in {contact.deliveryTime} · Delivery charges may apply
               </p>
               <p className="flex gap-2 text-sm text-gray-600">
                 <MapPin size={18} className="text-accent shrink-0" />
