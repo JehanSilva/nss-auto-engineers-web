@@ -63,6 +63,7 @@ export default function SparePartCard({ part }: { part: SparePart }) {
             src={part.image}
             alt={part.name || part.part_number}
             fill
+            crossOrigin="anonymous"
             sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 260px"
             className={`transition duration-500 group-hover:scale-105 ${
               fillTile ? 'object-cover' : 'object-contain p-3 sm:p-4'
