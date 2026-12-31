@@ -10,8 +10,6 @@ import { contact } from "@/data/contact";
 const navLinks = [
   { name: "Services", href: "/#services", id: "services" },
   { name: "Carrier 24/7", href: "/vehicle-carrier", id: "carrier" },
-  { name: "Spare Parts", href: "/#spareparts", id: "spareparts" },
-  { name: "Gallery", href: "/#gallery", id: "gallery" },
   { name: "Map", href: "/#map", id: "map" },
   { name: "Contact", href: "/#contact", id: "contact" },
   { name: "Browse Spare Parts", href: "/spare-parts", id: "catalog" },
