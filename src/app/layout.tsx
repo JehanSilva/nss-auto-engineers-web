@@ -113,7 +113,16 @@ export const metadata: Metadata = {
     "Vehicle repair garage",
     "Local auto garage",
     "Trusted car garage",
-    "Full service auto garage"
+    "Full service auto garage",
+    "Carrier service",
+    "Carrier service Sri Lanka",
+    "24 hour carrier service",
+    "Vehicle carrier service",
+    "Breakdown service Sri Lanka",
+    "Vehicle breakdown recovery",
+    "Towing service Sri Lanka",
+    "Carrier service Ja-Ela",
+    "Carrier service near me"
   ],
   authors: [{ name: "NSS Auto Engineers" }],
   creator: "NSS Auto Engineers",
@@ -203,7 +212,16 @@ export default function RootLayout({
                 "opens": "08:30",
                 "closes": "18:00"
               },
-              "priceRange": "$$"
+              "priceRange": "$$",
+              "makesOffer": {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "24/7 Vehicle Carrier & Breakdown Recovery",
+                  "url": "https://www.nssauto.lk/vehicle-carrier",
+                  "areaServed": { "@type": "Country", "name": "Sri Lanka" }
+                }
+              }
             })
           }}
         />

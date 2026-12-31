@@ -9,6 +9,7 @@ import { contact } from "@/data/contact";
 
 const navLinks = [
   { name: "Services", href: "/#services", id: "services" },
+  { name: "Carrier 24/7", href: "/vehicle-carrier", id: "carrier" },
   { name: "Spare Parts", href: "/#spareparts", id: "spareparts" },
   { name: "Gallery", href: "/#gallery", id: "gallery" },
   { name: "Map", href: "/#map", id: "map" },
@@ -23,7 +24,7 @@ export default function Navbar() {
   const [sectionInView, setSectionInView] = useState<string | null>(null);
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const activeId = isHome ? sectionInView : pathname.startsWith("/spare-parts") ? "catalog" : pathname.startsWith("/services") ? "services" : null;
+  const activeId = isHome ? sectionInView : pathname.startsWith("/spare-parts") ? "catalog" : pathname.startsWith("/services") ? "services" : pathname.startsWith("/vehicle-carrier") ? "carrier" : null;
 
   useEffect(() => {
     const handleScroll = () => {
