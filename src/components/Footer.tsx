@@ -23,6 +23,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li><Link href="/" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Home</Link></li>
               <li><Link href="/services" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Services</Link></li>
+              <li><Link href="/vehicle-carrier" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> 24/7 Vehicle Carrier</Link></li>
               <li><Link href="/spare-parts" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Spare Parts</Link></li>
               <li><Link href="/#gallery" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Gallery</Link></li>
               <li><Link href="/#map" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Find Us</Link></li>
@@ -39,6 +40,7 @@ export default function Footer() {
               <li><Link href="/services/vehicle-scanning" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Computer Scanning</Link></li>
               <li><Link href="/spare-parts" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Spare Parts</Link></li>
               <li><Link href="/services/suspension-repair" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Suspension Repair</Link></li>
+              <li><Link href="/vehicle-carrier" className="hover:text-accent transition-colors flex items-center gap-2"><span className="text-accent">›</span> Carrier &amp; Breakdown Recovery</Link></li>
             </ul>
           </div>
 

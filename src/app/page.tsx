@@ -9,6 +9,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import MapSection from "@/components/MapSection";
 import GoogleReviews from "@/components/GoogleReviews";
 import Footer from "@/components/Footer";
+import CarrierBanner from "@/components/CarrierBanner";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -25,6 +26,8 @@ export default function Home() {
       <TrustStrip />
       
       <Services />
+
+      <CarrierBanner />
 
       <SpareParts />
 
